@@ -103,9 +103,12 @@ button, input { font: inherit; }
   backdrop-filter: blur(10px);
   box-shadow: 0 22px 60px rgba(0,0,0,0.5);
   transition: opacity .35s ease, transform .35s ease;
+  display: flex;
+  flex-direction: column;
 }
 #station-plate.visible { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
 #plate-head {
+  flex: 0 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -116,14 +119,22 @@ button, input { font: inherit; }
 }
 #plate-title { color: var(--amber); font-size: clamp(22px, 3.6vw, 34px); font-weight: 800; letter-spacing: .04em; }
 #plate-kana { color: var(--muted); font-size: 13px; }
-#plate-body { position: relative; height: calc(100% - 68px); overflow: hidden; }
+#plate-body { position: relative; flex: 1 1 auto; overflow: hidden; min-height: 0; }
 #plate-scroll { position: absolute; left: 0; right: 0; top: 100%; padding: 16px 22px 30px; line-height: 1.75; animation: scrollInfo 24s linear infinite; }
 #station-plate.visible #plate-scroll { animation-play-state: running; }
 .plate-section { margin-bottom: 18px; }
 .plate-section h3 { margin: 0 0 7px; color: var(--green); font-size: 13px; letter-spacing: .12em; }
 .plate-section p, .plate-section li { color: var(--text); font-size: clamp(13px, 1.7vw, 16px); }
 .plate-section ul { padding-left: 1.2em; margin: 0; }
-.plate-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+#plate-links-bar {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 18px 14px;
+  border-top: 1px solid rgba(255,255,255,0.16);
+  background: rgba(0,0,0,0.18);
+}
 .info-link {
   display: inline-flex;
   align-items: center;
@@ -248,7 +259,7 @@ button, input { font: inherit; }
   #speed-card { min-width: 106px; padding: 6px 9px; }
   #speed { font-size: 40px; }
   #route-card { grid-column: 1 / -1; }
-  #station-plate { width: calc(100vw - 28px); bottom: calc(304px + env(safe-area-inset-bottom)); height: 22vh; }
+  #station-plate { width: calc(100vw - 28px); bottom: calc(304px + env(safe-area-inset-bottom)); height: 26vh; }
   #controls {
     left: 10px;
     right: 10px;
@@ -316,6 +327,10 @@ button, input { font: inherit; }
       <div class="label" id="plate-stop-time">停車 33秒</div>
     </div>
     <div id="plate-body"><div id="plate-scroll"></div></div>
+    <div id="plate-links-bar">
+      <a class="info-link" id="plate-link-event" href="#" target="_blank" rel="noopener noreferrer">イベントを見る</a>
+      <a class="info-link secondary" id="plate-link-official" href="#" target="_blank" rel="noopener noreferrer">公式サイト</a>
+    </div>
   </div>
 
   <div id="controls">
@@ -458,6 +473,12 @@ function stationArrival(station) {
   return station.arrival * timingScale + (station.offset || 0);
 }
 
+// 情報を読みたい人のため、実際の停車時間が短い駅でも最低10秒は停車させる
+const MIN_STOP_SECONDS = 10;
+function effectiveStopSeconds(station) {
+  return Math.max(station.stop, MIN_STOP_SECONDS);
+}
+
 function toast(text) {
   const t = el("toast");
   t.textContent = text;
@@ -501,22 +522,27 @@ function showStation(station) {
   const municipality = municipalities[station.municipality];
   el("plate-title").textContent = station.name;
   el("plate-kana").textContent = station.kana;
-  el("plate-stop-time").textContent = `停車 ${station.stop}秒`;
+  el("plate-stop-time").textContent = `停車 ${effectiveStopSeconds(station)}秒`;
   el("plate-scroll").innerHTML = `
     <div class="plate-section"><h3>駅周辺情報</h3><p>${station.info}</p></div>
     <div class="plate-section"><h3>駅の沿革</h3><p>${station.stationHistory}</p></div>
     <div class="plate-section"><h3>${municipality.name}の概要</h3><p>${municipality.history}</p></div>
-    <div class="plate-section">
-      <h3>イベント・公式情報</h3>
-      <p>本日のイベントや最新情報は、自治体の公式ページで確認できます。</p>
-      <div class="plate-links">
-        <a class="info-link" href="${municipality.eventUrl}" target="_blank" rel="noopener noreferrer">イベントを見る</a>
-        <a class="info-link secondary" href="${municipality.officialUrl}" target="_blank" rel="noopener noreferrer">${municipality.name}公式サイト</a>
-      </div>
-    </div>
     <div class="plate-section"><h3>見どころ</h3><ul>${station.spots.map(s => `<li>${s}</li>`).join("")}</ul></div>
     <div class="plate-section"><h3>運転メモ</h3><p>発車時はブレーキを緩解し、力行1からゆっくり加速してください。停車中は速度計が0km/hになります。</p></div>
   `;
+  // 駅到着ごとにスクロールを先頭から再生し直す(短い停車でも周辺情報が確実に見えるように)
+  const scrollEl = el("plate-scroll");
+  scrollEl.style.animation = "none";
+  void scrollEl.offsetHeight;
+  scrollEl.style.animation = "";
+
+  // 自治体HPリンクはスクロールに依存しない固定表示エリアに常時表示
+  const eventLink = el("plate-link-event");
+  const officialLink = el("plate-link-official");
+  eventLink.href = municipality.eventUrl;
+  officialLink.href = municipality.officialUrl;
+  officialLink.textContent = `${municipality.name}公式サイト`;
+
   el("station-plate").classList.toggle("visible", infoOn);
 }
 
@@ -532,7 +558,7 @@ function triggerStop(index) {
     video.currentTime = clamp(targetTime, 0, video.duration || targetTime);
   }
   stopping = true;
-  stopUntil = performance.now() + station.stop * 1000;
+  stopUntil = performance.now() + effectiveStopSeconds(station) * 1000;
   stoppedIndex.add(index);
   currentIndex = index;
   stopIndex = index;
@@ -749,7 +775,6 @@ document.addEventListener("keydown", event => {
 
 updateButtons();
 updateMeters();
-</script>
+ l</script>
 </body>
 </html>
-
