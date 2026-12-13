@@ -46,9 +46,10 @@ button, input { font: inherit; }
   background: #000;
 }
 
+#plate-close { border:1px solid rgba(255,255,255,.3); background:rgba(0,0,0,.35); color:#f3f1e8; border-radius:6px; width:30px; height:30px; font-size:18px; line-height:1; cursor:pointer; }
 #video-canvas { position:absolute; left:0; top:0; width:100%; height:100%; z-index:1; pointer-events:none; }
 #video-status { position:absolute; z-index:6; left:50%; top:50%; transform:translate(-50%,-50%); width:min(86%,420px); text-align:center; padding:12px 14px; border-radius:8px; background:rgba(0,0,0,.78); border:1px solid rgba(255,255,255,.25); color:#f3f1e8; font-size:14px; line-height:1.6; display:none; pointer-events:none; }
-#video-debug { position:absolute; z-index:7; left:6px; top:60px; padding:2px 6px; border-radius:4px; background:rgba(0,0,0,.6); color:#9ff0c8; font:10px/1.4 Consolas,monospace; }
+#video-debug { position:absolute; z-index:7; left:6px; top:60px; padding:2px 6px; border-radius:4px; background:rgba(0,0,0,.6); color:#9ff0c8; font:10px/1.4 Consolas,monospace; display:none; }
 #video-status.err { border-color:#f05b4f; color:#ffb3ab; }
 #cab {
   position: absolute;
@@ -379,6 +380,13 @@ button, input { font: inherit; }
   .handle-row { gap: 6px; }
   .handle { max-height: 64px; }
   .console { padding: 6px 8px; }
+  #hud { top: max(6px, env(safe-area-inset-top)); grid-template-columns: auto 1fr; }
+  #route-card { grid-column: auto; padding: 6px 10px; }
+  #speed-card { min-width: 84px; padding: 4px 8px; }
+  #speed { font-size: 32px; }
+  #view { top: calc(max(6px, env(safe-area-inset-top)) + 62px); }
+  #station-plate { height: 21vh; }
+  #toast { top: 70px; }
 }
 </style>
 </head>
@@ -424,7 +432,7 @@ button, input { font: inherit; }
         <div id="plate-title">赤湯</div>
         <div id="plate-kana">あかゆ</div>
       </div>
-      <div class="label" id="plate-stop-time">停車 33秒</div>
+      <div style="display:flex;gap:10px;align-items:center"><div class="label" id="plate-stop-time">停車 33秒</div><button id="plate-close" aria-label="閉じる">×</button></div>
     </div>
     <div id="plate-body"><div id="plate-scroll"></div></div>
     <div id="plate-links-bar">
@@ -908,6 +916,8 @@ function drawFrame() {
   } catch (_) { vctx.clearRect(0, 0, w, h); canvasOk = "NG"; }
 }
 const MEDIA_ERR = {1:"読み込みが中断されました", 2:"通信エラーで動画を取得できません", 3:"この端末では動画をデコードできません(コーデック/形式の問題)", 4:"動画ファイルが見つからないか、形式が未対応です(ファイル名の大文字小文字・保存場所を確認)"};
+if (location.search.includes("debug")) el("video-debug").style.display = "block";
+el("plate-close").addEventListener("click", () => hideStation());
 el("video-debug").addEventListener("pointerdown", e => { e.stopPropagation(); e.currentTarget.style.display = "none"; });
 function updateVideoStatus() {
   const box = el("video-status");
