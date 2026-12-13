@@ -46,6 +46,8 @@ button, input { font: inherit; }
   background: #000;
 }
 
+#video-status { position:absolute; z-index:6; left:50%; top:50%; transform:translate(-50%,-50%); width:min(86%,420px); text-align:center; padding:12px 14px; border-radius:8px; background:rgba(0,0,0,.78); border:1px solid rgba(255,255,255,.25); color:#f3f1e8; font-size:14px; line-height:1.6; display:none; pointer-events:none; }
+#video-status.err { border-color:#f05b4f; color:#ffb3ab; }
 #cab {
   position: absolute;
   inset: 0;
@@ -358,6 +360,7 @@ button, input { font: inherit; }
 <body>
 <div id="app">
   <div id="view">
+    <div id="video-status"></div>
     <video id="main-video" src="akayu_arato_constant_speed_mobile.mp4?v=faststart-20260625" preload="auto" muted playsinline webkit-playsinline></video>
   </div>
 
@@ -808,13 +811,29 @@ function updateMeters() {
 
 let last = performance.now();
 let meterAcc = 0;
+const MEDIA_ERR = {1:"読み込みが中断されました", 2:"通信エラーで動画を取得できません", 3:"この端末では動画をデコードできません(コーデック/形式の問題)", 4:"動画ファイルが見つからないか、形式が未対応です(ファイル名の大文字小文字・保存場所を確認)"};
+function updateVideoStatus() {
+  const box = el("video-status");
+  if (el("start").style.display !== "none") { box.style.display = "none"; return; }
+  let msg = "", err = false;
+  if (video.error) { msg = `動画エラー: ${MEDIA_ERR[video.error.code] || video.error.code}`; err = true; }
+  else if (video.readyState < 2) {
+    let pct = 0;
+    try { if (video.duration && video.buffered.length) pct = Math.round(video.buffered.end(video.buffered.length - 1) / video.duration * 100); } catch (_) {}
+    msg = `動画を読み込み中…(先読み ${pct}%)\nWi-Fi接続だと速く読み込めます`;
+  }
+  box.textContent = msg;
+  box.style.whiteSpace = "pre-line";
+  box.classList.toggle("err", err);
+  box.style.display = msg ? "block" : "none";
+}
 let customVideo = false;
 function loop(now) {
   const dt = Math.min(0.08, (now - last) / 1000);
   last = now;
   updateMotion(dt);
   meterAcc += dt;
-  if (meterAcc >= 0.066) { meterAcc = 0; updateMeters(); }
+  if (meterAcc >= 0.066) { meterAcc = 0; updateMeters(); updateVideoStatus(); }
   requestAnimationFrame(loop);
 }
 
