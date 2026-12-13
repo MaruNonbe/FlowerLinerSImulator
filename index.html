@@ -260,54 +260,67 @@ button, input { font: inherit; }
 #toast.visible { opacity: 1; }
 
 
-/* ===== 運転台デザイン(気動車風) ===== */
-:root { --cab: #25282b; --accent: #c0345c; --panel-hi: #3a3f43; --panel-lo: #141618; }
-#roof { background: linear-gradient(#050606, #1d2023 70%, #2a2e32); border-bottom: 3px solid #0b0c0d; box-shadow: 0 6px 18px rgba(0,0,0,.6); }
-#roof::after { content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background: var(--accent); opacity:.8; }
-.post { background: linear-gradient(90deg, #0f1112, #2b2f33 60%, #1a1d1f); box-shadow: inset 0 0 40px rgba(0,0,0,.6); }
-#left-post { clip-path: polygon(0 0, 100% 0, 90% 100%, 0 100%); border-right: none; }
-#right-post { clip-path: polygon(0 0, 100% 0, 100% 100%, 10% 100%); border-left: none; background: linear-gradient(270deg, #0f1112, #2b2f33 60%, #1a1d1f); }
-#view::after { content:""; position:absolute; inset:0; border-radius:14px; pointer-events:none;
-  box-shadow: inset 0 0 0 5px #0b0c0d, inset 0 0 70px rgba(0,0,0,.55);
-  background: linear-gradient(115deg, rgba(255,255,255,.08) 0, rgba(255,255,255,0) 26%, rgba(255,255,255,0) 70%, rgba(255,255,255,.04) 100%); }
-#wiper { position:absolute; left:30%; width:34%; height:5px; bottom: calc(clamp(170px, 27vh, 256px) + 8px);
-  background: linear-gradient(#050505,#2a2d30); border-radius:3px; transform-origin: 0 50%; transform: rotate(-6deg); }
-#wiper::after { content:""; position:absolute; left:55%; bottom:0; width:42%; height:3px; background:#000; border-radius:2px; }
-#desk { background: linear-gradient(#41464a 0, #1f2225 8px, #15171a 100%); border-top: 3px solid #6b7276; }
-#desk::before { content:""; position:absolute; left:0; right:0; top:0; height:5px; background: var(--accent); opacity:.85; }
-#desk::after { content:""; position:absolute; inset:5px 0 0 0; opacity:.07;
-  background: repeating-linear-gradient(0deg, #fff 0 1px, transparent 1px 3px); }
-.console { background: linear-gradient(180deg, #2f3438, #181a1c); border: 1px solid #50565a;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 4px 10px rgba(0,0,0,.5); }
-.console-title { color: #c9c4b4; font-weight: 700; }
-.lever { background: linear-gradient(#41464a, #1d2022); border: 1px solid #62696d; font-family: Consolas, monospace;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 2px 3px rgba(0,0,0,.6); }
+/* ===== 運転台デザイン(YR-880形の運転台写真を参考) ===== */
+:root { --ctl-h: clamp(150px, 26vh, 230px); --post-w: clamp(44px, 14vw, 210px); --brown: #2b1f1b; --brown-lo: #17100e; --wood: #4a3329; }
+#view { left: var(--post-w); right: var(--post-w); bottom: calc(var(--ctl-h) + 38px); }
+#view::after { content:""; position:absolute; inset:0; z-index:3; pointer-events:none;
+  border: 7px solid var(--wood); border-radius: 12px 12px 12px 36px;
+  box-shadow: inset 0 0 0 2px #1d130f, inset 0 0 50px rgba(0,0,0,.35);
+  background: linear-gradient(115deg, rgba(255,255,255,.08) 0, rgba(255,255,255,0) 26%); }
+#roof { background: linear-gradient(#120c0a, var(--brown)); border-bottom: 3px solid var(--brown-lo); box-shadow: 0 6px 18px rgba(0,0,0,.6); }
+.post { width: var(--post-w); box-shadow: none; clip-path: none; }
+#left-post { background: linear-gradient(90deg, #bdb6a3, #e8e2d1 55%, #cfc8b5); border-right: 6px solid var(--wood); }
+#right-post { background: linear-gradient(270deg, #bdb6a3, #e8e2d1 55%, #cfc8b5); border-left: 6px solid var(--wood); }
+/* 左壁: 電話機とスイッチ箱 */
+#switchbox { position:absolute; left:12%; top:14%; width:56%; padding:10px 9px; border-radius:6px; border:1px solid #7b7d79;
+  background: linear-gradient(#d4d5d1, #a4a6a2); display:grid; grid-template-columns:1fr 1fr; gap:10px 8px; box-shadow: 0 2px 5px rgba(0,0,0,.35); }
+#switchbox b { display:block; height:6px; border-radius:3px; background:#1d1d1d; position:relative; }
+#switchbox b::before { content:""; position:absolute; left:2px; top:-5px; width:14px; height:3px; background:#e9e4d4; border:1px solid #8b8777; }
+#handset { position:absolute; left:10%; top:46%; width:58%; height:19%; min-height:70px; border-radius:8px; border:1px solid #a9a592;
+  background: linear-gradient(90deg, #d9d5c5, #f4f0e3); box-shadow: 0 2px 5px rgba(0,0,0,.3); }
+#handset i { position:absolute; left:18%; right:18%; top:20%; height:42%; background: linear-gradient(#58595a, #3b3c3d); border-radius:3px; }
+#handset::after { content:""; position:absolute; left:20%; top:100%; width:16px; height:70px;
+  background: repeating-linear-gradient(0deg, #d4cebd 0 4px, #8d8878 4px 6px); border-radius:8px; }
+/* 右: 指差確認の板 */
+#signboard { position:absolute; left:16%; top:16%; width:54%; height:44%; border-left:7px solid var(--wood); border-radius:3px;
+  background: linear-gradient(#f3f1ea, #cfcbbd); box-shadow: 0 3px 8px rgba(0,0,0,.4); }
+#signboard::before, #signboard::after { content:""; position:absolute; left:14%; right:14%; height:7%; background:#171515; border-radius:2px; }
+#signboard::before { top:6%; } #signboard::after { bottom:6%; }
+#signboard span { position:absolute; left:-6px; top:50%; transform:translateY(-50%); writing-mode: vertical-rl; font-size:11px; font-weight:700; color:#222; letter-spacing:.1em; }
+/* ワイパーとゴムマット、運転台本体 */
+#wiper { position:absolute; left: calc(var(--post-w) + 9%); bottom: calc(var(--ctl-h) + 44px); width: min(34vh, 220px); height:4px; border-radius:2px;
+  background: linear-gradient(#0e0a09, #3a2d28); transform-origin: 0 50%; transform: rotate(-64deg); }
+#wiper::before { content:""; position:absolute; left:-8px; top:-4px; width:12px; height:12px; border-radius:50%; background:#6b5a50; }
+#desk { height: calc(var(--ctl-h) + 30px); background: linear-gradient(#5b4339 0, #34251f 8px, var(--brown) 40%, var(--brown-lo)); border-top: 3px solid #6b5045; box-shadow: 0 -18px 36px rgba(0,0,0,.5); }
+#desk::before { content:""; position:absolute; left:6%; right:6%; top:-15px; height:12px; background: linear-gradient(#050505, #1c1c1c); border-radius:6px 6px 0 0; }
+#station-plate { bottom: calc(var(--ctl-h) + 34px); }
+.hud-card { background: rgba(10,6,5,.78); border-color: #5d463c; }
+/* 操作盤 */
+#controls { height: var(--ctl-h); bottom: 14px; }
+.console { background: linear-gradient(180deg, #3b2a24, #211815); border: 1px solid #5d463c; border-radius: 8px; padding: 8px 10px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 3px 8px rgba(0,0,0,.5); display:flex; flex-direction:column; min-height:0; }
+.console-title { color:#d7c9b6; font-weight:700; font-size:12px; margin-bottom:4px; }
+.handle-row { display:flex; gap:10px; align-items:center; flex:1 1 auto; min-height:0; }
+.handle { flex:0 1 auto; height:100%; max-height:120px; max-width:42%; aspect-ratio:1/1; width:auto; }
+.lever-grid { flex:1 1 auto; display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; min-width:0; }
+.lever { width:auto; min-width:0; height:clamp(30px, 5.2vh, 42px); padding:0; font-family:Consolas, monospace;
+  background: linear-gradient(#4b3a33, #241a16); border:1px solid #7b6054; border-radius:7px; box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 2px 3px rgba(0,0,0,.6); }
 .lever:active { transform: translateY(1px); }
-.track { position: relative; height: 10px; margin: 2px 9px 12px; border-radius: 6px; background: linear-gradient(#030303, #2a2d30); border: 1px solid #484e52; }
-.knob { position: absolute; top: -6px; left: 4%; width: 20px; height: 20px; border-radius: 50%; transform: translateX(-50%);
-  background: radial-gradient(circle at 35% 30%, #f2f2f2, #868b8f 58%, #2c2f31); box-shadow: 0 2px 4px rgba(0,0,0,.7); transition: left .2s ease; }
-#brake-knob { background: radial-gradient(circle at 35% 30%, #ffd0cb, #d0554a 58%, #4a1511); }
-#center-console { display: flex; gap: 12px; align-items: center; }
-#center-main { flex: 1 1 auto; min-width: 0; }
-#gauge { flex: 0 0 auto; width: clamp(72px, 9vw, 108px); height: auto; }
-#nameplate { position:absolute; left: 14%; bottom: 30%; padding: 5px 9px; border: 1px solid #aab0b3; border-radius: 3px;
-  color: #dfe3e4; background: linear-gradient(#5c6266, #34393c); font: 700 13px Consolas, monospace; letter-spacing: .12em; text-align:center; transform: skewY(0deg); }
-#nameplate small { display:block; font: 700 10px "Yu Gothic UI", "Meiryo", sans-serif; letter-spacing: .2em; color:#f1d98a; }
-#lamps { position:absolute; right: 18%; top: 30%; display:grid; gap:7px; }
-.lamp { display:flex; align-items:center; gap:6px; padding:3px 8px; border-radius:4px; background:#0a0b0c; border:1px solid #3b4044; color:#6d7378; font-size:11px; letter-spacing:.1em; }
-.lamp i { width:10px; height:10px; border-radius:50%; background:#2b2e30; }
-.lamp.on { color:#f3f1e8; }
-#lamp-stop.on i { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
-#lamp-power.on i { background: var(--green); box-shadow: 0 0 8px var(--green); }
-#lamp-brake.on i { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
-#lamp-eb.on i { background: var(--red); box-shadow: 0 0 10px var(--red); }
-.hud-card { background: rgba(6,8,9,.78); border-color: #50565a; }
-.lever-row { flex-wrap: nowrap; }
-.lever { flex: 1 1 0; width: auto; min-width: 0; height: clamp(32px, 5.6vh, 46px); padding: 0; }
-.lever.wide { flex: 1.5 1 0; }
-.switch { white-space: nowrap; font-size: 13px; padding: 6px 4px; }
-#meters { gap: 5px; }
-#gauge { width: clamp(64px, 7vw, 92px); }
+.lever, .lever.wide { min-width: 0; padding: 0; white-space: nowrap; font-size: 13px; }
+#center-console { background: linear-gradient(#1c1412, #0f0b0a); border-color:#4a372f; gap:6px; }
+#lamp-strip { display:grid; grid-template-columns:repeat(12, 1fr); gap:3px; padding:3px; background:#0a0807; border:1px solid #3a2c26; border-radius:3px; }
+#lamp-strip i { display:block; height:9px; border-radius:2px; background:#2b302d; border:1px solid #0e0e0e; }
+#lamp-strip i.rd { background:#4a2420; }
+#lamp-strip i.on.g { background:#5fe08a; box-shadow:0 0 6px #5fe08a; }
+#lamp-strip i.on.a { background:#f7bd38; box-shadow:0 0 6px #f7bd38; }
+#lamp-strip i.on.r { background:#f05b4f; box-shadow:0 0 8px #f05b4f; }
+#gauges { flex:1 1 0; min-height:0; display:flex; justify-content:space-around; align-items:center; gap:6px; }
+#gauges svg { height:100%; max-height:104px; aspect-ratio:1/1; width:auto; min-width:0; }
+#center-foot { display:flex; gap:8px; align-items:center; }
+#progress-line { flex:1 1 auto; display:flex; align-items:center; gap:6px; color:var(--muted); font-size:11px; min-width:0; }
+#progress-line .bar { flex:1 1 auto; }
+#switches { margin:0; grid-template-columns:auto auto; gap:6px; }
+.switch { white-space:nowrap; font-size:12px; padding:5px 8px; background:rgba(0,0,0,.35); }
 
 @media (max-width: 760px) {
   #hud { top: max(6px, env(safe-area-inset-top)); left: 10px; right: 10px; grid-template-columns: auto 1fr; gap: 7px; }
@@ -345,16 +358,28 @@ button, input { font: inherit; }
     bottom: calc(304px + env(safe-area-inset-bottom));
   }
 }
+@media (max-height: 480px) and (min-width: 761px) {
+  :root { --ctl-h: 124px; }
+  #lamp-strip, #switchbox, #handset { display: none; }
+  .handle { max-height: 70px; }
+  .lever { height: 30px; }
+}
 @media (max-width: 760px) {
-  .post { clip-path: none !important; }
-  .lever-row { flex-wrap: wrap; }
-  .lever { flex: 0 0 auto; width: clamp(36px, 10vw, 42px); height: 37px; }
-  .lever.wide { flex: 0 0 auto; }
-  #lamps, #nameplate, #gauge { display: none; }
-  #wiper { bottom: calc(304px + env(safe-area-inset-bottom) + 8px); }
-  #center-console { display: block; }
-  .track { margin-bottom: 6px; height: 8px; }
-  .knob { width: 16px; height: 16px; top: -5px; }
+  :root { --post-w: 22px; }
+  #left-post, #right-post { border-width: 3px; }
+  #switchbox, #handset, #signboard, #wiper { display: none; }
+  #center-console { flex-direction: row; align-items: center; gap: 8px; padding: 6px 8px; }
+  #lamp-strip, #progress-line { display: none; }
+  #gauges { height: 100%; flex: 1 1 auto; justify-content: space-between; }
+  #gauges svg { height: 100%; max-height: 72px; }
+  #center-foot { flex: 0 0 auto; }
+  #switches { grid-template-columns: 1fr; gap: 5px; }
+  .switch { font-size: 11px; padding: 5px 7px; }
+  .lever { width: auto; height: 34px; font-size: 13px; border-radius: 7px; }
+  .lever-grid { gap: 4px; }
+  .handle-row { gap: 6px; }
+  .handle { max-height: 64px; }
+  .console { padding: 6px 8px; }
 }
 </style>
 </head>
@@ -368,14 +393,12 @@ button, input { font: inherit; }
 
   <div id="cab" aria-hidden="true">
     <div id="roof"></div>
-    <div class="post" id="left-post"><div id="nameplate">YR-880<small>山形鉄道</small></div></div>
+    <div class="post" id="left-post">
+      <div id="switchbox"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+      <div id="handset"><i></i></div>
+    </div>
     <div class="post" id="right-post">
-      <div id="lamps">
-        <div class="lamp" id="lamp-stop"><i></i>停車</div>
-        <div class="lamp" id="lamp-power"><i></i>力行</div>
-        <div class="lamp" id="lamp-brake"><i></i>制動</div>
-        <div class="lamp" id="lamp-eb"><i></i>非常</div>
-      </div>
+      <div id="signboard"><span>意識を込めた指差確認</span></div>
     </div>
     <div id="desk"></div>
     <div id="wiper"></div>
@@ -411,44 +434,48 @@ button, input { font: inherit; }
   </div>
 
   <div id="controls">
-    <div class="console">
-      <div class="console-title">力行レバー</div>
-      <div class="track"><div class="knob" id="power-knob"></div></div>
-      <div class="lever-row">
-        <button class="lever wide" data-power="0">切</button>
-        <button class="lever" data-power="1">1</button>
-        <button class="lever" data-power="2">2</button>
-        <button class="lever" data-power="3">3</button>
-        <button class="lever" data-power="4">4</button>
-        <button class="lever" data-power="5">5</button>
+    <div class="console" id="brake-console">
+      <div class="console-title">ブレーキ</div>
+      <div class="handle-row">
+        <svg id="brake-handle" class="handle" viewBox="0 0 100 100" aria-label="ブレーキハンドル"></svg>
+        <div class="lever-grid">
+          <button class="lever wide" data-brake="0">緩解</button>
+          <button class="lever" data-brake="1">1</button>
+          <button class="lever" data-brake="2">2</button>
+          <button class="lever" data-brake="3">3</button>
+          <button class="lever" data-brake="4">EB</button>
+        </div>
       </div>
     </div>
 
     <div class="console" id="center-console">
-      <div id="center-main">
-      <div id="meters">
-        <div class="meter"><div class="meter-name">出力</div><div class="bar"><div class="fill" id="power-fill"></div></div><div class="meter-value" id="power-value">0%</div></div>
-        <div class="meter"><div class="meter-name">制動</div><div class="bar"><div class="fill" id="brake-fill"></div></div><div class="meter-value" id="brake-value">0%</div></div>
-        <div class="meter"><div class="meter-name">回転</div><div class="bar"><div class="fill" id="rpm-fill"></div></div><div class="meter-value" id="rpm-value">650</div></div>
-        <div class="meter"><div class="meter-name">行程</div><div class="bar"><div class="fill" id="progress-fill"></div></div><div class="meter-value" id="time-value">0:00</div></div>
+      <div id="lamp-strip"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="rd"></i><i class="rd"></i></div>
+      <div id="gauges">
+        <svg id="g-speed" viewBox="0 0 100 100" aria-label="速度計"></svg>
+        <svg id="g-main" viewBox="0 0 100 100" aria-label="圧力計"></svg>
+        <svg id="g-bc" viewBox="0 0 100 100" aria-label="圧力計"></svg>
       </div>
-      <div id="switches">
-        <button class="switch on" id="auto-stop" aria-pressed="true">自動停車 ON</button>
-        <button class="switch on" id="info-switch" aria-pressed="true">駅情報 ON</button>
+      <div id="center-foot">
+        <div id="progress-line"><div class="bar"><div class="fill" id="progress-fill"></div></div><span id="time-value">0:00</span></div>
+        <div id="switches">
+          <button class="switch on" id="auto-stop" aria-pressed="true">自動停車 ON</button>
+          <button class="switch on" id="info-switch" aria-pressed="true">駅情報 ON</button>
+        </div>
       </div>
-      </div>
-      <svg id="gauge" viewBox="0 0 100 100" aria-label="速度計"></svg>
     </div>
 
-    <div class="console">
-      <div class="console-title">ブレーキ</div>
-      <div class="track"><div class="knob" id="brake-knob"></div></div>
-      <div class="lever-row">
-        <button class="lever wide" data-brake="0">緩解</button>
-        <button class="lever" data-brake="1">1</button>
-        <button class="lever" data-brake="2">2</button>
-        <button class="lever" data-brake="3">3</button>
-        <button class="lever" data-brake="4">EB</button>
+    <div class="console" id="power-console">
+      <div class="console-title">力行(マスコン)</div>
+      <div class="handle-row">
+        <svg id="power-handle" class="handle" viewBox="0 0 100 100" aria-label="マスコン"></svg>
+        <div class="lever-grid">
+          <button class="lever wide" data-power="0">切</button>
+          <button class="lever" data-power="1">1</button>
+          <button class="lever" data-power="2">2</button>
+          <button class="lever" data-power="3">3</button>
+          <button class="lever" data-power="4">4</button>
+          <button class="lever" data-power="5">5</button>
+        </div>
       </div>
     </div>
   </div>
@@ -558,19 +585,40 @@ let lastPlayAttempt = 0;
 const el = id => document.getElementById(id);
 document.querySelectorAll("[data-power]").forEach(b => b.classList.add("power"));
 document.querySelectorAll("[data-brake]").forEach(b => b.classList.add("brake"));
-(function buildGauge() {
-  const g = document.getElementById("gauge");
-  const pt = (a, r) => [50 + r * Math.sin(a * Math.PI / 180), 50 - r * Math.cos(a * Math.PI / 180)];
-  let h = '<circle cx="50" cy="50" r="48" fill="#0b0c0d" stroke="#6b7276" stroke-width="2"/><circle cx="50" cy="50" r="43" fill="none" stroke="#2a2d30"/>';
-  for (let v = 0; v <= 80; v += 5) {
-    const a = -135 + v / 80 * 270, big = v % 10 === 0;
-    const [x1, y1] = pt(a, big ? 34 : 38), [x2, y2] = pt(a, 42);
-    h += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${v >= 70 ? "#f05b4f" : "#e8e4d6"}" stroke-width="${big ? 1.6 : 0.8}"/>`;
-    if (big) { const [tx, ty] = pt(a, 27); h += `<text x="${tx}" y="${ty + 2.5}" fill="#e8e4d6" font-size="7" text-anchor="middle" font-family="Consolas,monospace">${v}</text>`; }
+function polar(cx, cy, a, r) { return [cx + r * Math.sin(a * Math.PI / 180), cy - r * Math.cos(a * Math.PI / 180)]; }
+function buildGauge(id, o) {
+  let h = '<circle cx="50" cy="50" r="49" fill="#74777a" stroke="#d9dad8" stroke-width="1.5"/><circle cx="50" cy="50" r="44.5" fill="#efece2" stroke="#222" stroke-width="1"/>';
+  for (let v = 0; v <= o.max; v += o.minor) {
+    const a = -135 + v / o.max * 270, big = v % o.major === 0;
+    const [x1, y1] = polar(50, 50, a, big ? 33 : 38), [x2, y2] = polar(50, 50, a, 42);
+    h += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#151515" stroke-width="${big ? 1.7 : 0.8}"/>`;
+    if (big) { const [tx, ty] = polar(50, 50, a, 25); h += `<text x="${tx}" y="${ty + 2.6}" font-size="8" text-anchor="middle" fill="#151515" font-family="Arial,sans-serif">${v}</text>`; }
   }
-  h += '<text x="50" y="74" fill="#a8a396" font-size="6" text-anchor="middle">km/h</text><g id="needle"><line x1="50" y1="56" x2="50" y2="12" stroke="#f7bd38" stroke-width="2" stroke-linecap="round"/></g><circle cx="50" cy="50" r="4" fill="#3a3f43" stroke="#9aa0a3"/>';
-  g.innerHTML = h;
-})();
+  h += `<text x="50" y="73" font-size="6.5" text-anchor="middle" fill="#222" font-family="Arial,sans-serif">${o.unit}</text>`;
+  h += `<g id="${id}-needle"><line x1="50" y1="60" x2="50" y2="13" stroke="#1b1b1b" stroke-width="2.4" stroke-linecap="round"/></g><circle cx="50" cy="50" r="5" fill="#2a2a2a" stroke="#c9c9c9" stroke-width="1.2"/>`;
+  document.getElementById(id).innerHTML = h;
+}
+function buildHandles() {
+  let b = '<defs><linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#7d6b40"/><stop offset=".5" stop-color="#e6d6a0"/><stop offset="1" stop-color="#7d6b40"/></linearGradient><radialGradient id="ball" cx=".35" cy=".3"><stop offset="0" stop-color="#6a6a6a"/><stop offset="1" stop-color="#0b0b0b"/></radialGradient></defs>';
+  b += '<circle cx="50" cy="56" r="42" fill="#241914" stroke="#5a443a" stroke-width="2"/>';
+  for (let i = 0; i < 5; i++) {
+    const a = -58 + i / 4 * 116, [x1, y1] = polar(50, 56, a, 33), [x2, y2] = polar(50, 56, a, 40);
+    b += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${i === 4 ? "#f05b4f" : "#cfc7b8"}" stroke-width="2"/>`;
+  }
+  b += '<g id="brake-lever"><rect x="46" y="20" width="8" height="38" rx="3.5" fill="url(#brass)"/><circle cx="50" cy="17" r="8.5" fill="url(#ball)" stroke="#555"/></g><circle cx="50" cy="56" r="6" fill="#111" stroke="#7d6b40"/>';
+  document.getElementById("brake-handle").innerHTML = b;
+  let p = '<circle cx="50" cy="50" r="46" fill="#241914" stroke="#5a443a" stroke-width="2"/>';
+  for (let i = 0; i <= 5; i++) {
+    const a = -80 + i * 32, [x1, y1] = polar(50, 50, a, 36), [x2, y2] = polar(50, 50, a, 43), [tx, ty] = polar(50, 50, a, 30);
+    p += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#cfc7b8" stroke-width="2"/><text x="${tx}" y="${ty + 2.6}" font-size="7" text-anchor="middle" fill="#d7c9b6" font-family="sans-serif">${i === 0 ? "切" : i}</text>`;
+  }
+  p += '<g id="power-knob-g"><circle cx="50" cy="50" r="17" fill="url(#ball)" stroke="#bfbfbf" stroke-width="3"/><circle cx="50" cy="50" r="10.5" fill="none" stroke="#e8e8e8" stroke-width="3.2" stroke-dasharray="46 20" transform="rotate(-120 50 50)"/><line x1="50" y1="30" x2="50" y2="36" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g>';
+  document.getElementById("power-handle").innerHTML = p;
+}
+buildGauge("g-speed", { max: 120, minor: 10, major: 20, unit: "km/h" });
+buildGauge("g-main", { max: 1500, minor: 100, major: 500, unit: "kPa" });
+buildGauge("g-bc", { max: 1000, minor: 100, major: 200, unit: "kPa" });
+buildHandles();
 const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
 const fmt = sec => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
 
@@ -789,25 +837,33 @@ function driveVideoIfStalled(dt) {
   lastVideoClock = video.currentTime;
 }
 
+let mainRes = 860, bcPress = 0;
+const BC_TABLE = [0, 120, 250, 400, 650];
+function setNeedle(id, val, max) {
+  el(id + "-needle").setAttribute("transform", `rotate(${-135 + clamp(val, 0, max) / max * 270} 50 50)`);
+}
 function updateMeters() {
   const duration = video.duration || stations[stations.length - 1].arrival;
-  rpm += ((650 + speed * 18 + power * 110) - rpm) * 0.08;
+  bcPress += (BC_TABLE[brake] - bcPress) * 0.25;
+  mainRes += ((860 - brake * 12) - mainRes) * 0.05;
   el("speed").textContent = Math.round(speed);
-  el("power-fill").style.width = `${power / 5 * 100}%`;
-  el("brake-fill").style.width = `${brake / 4 * 100}%`;
-  el("rpm-fill").style.width = `${clamp((rpm - 600) / 1600 * 100, 0, 100)}%`;
   el("progress-fill").style.width = `${clamp(video.currentTime / duration * 100, 0, 100)}%`;
-  el("power-value").textContent = `${Math.round(power / 5 * 100)}%`;
-  el("brake-value").textContent = `${Math.round(brake / 4 * 100)}%`;
-  el("rpm-value").textContent = Math.round(rpm);
   el("time-value").textContent = fmt(video.currentTime);
-  el("power-knob").style.left = `${4 + power / 5 * 92}%`;
-  el("brake-knob").style.left = `${4 + brake / 4 * 92}%`;
-  el("needle").setAttribute("transform", `rotate(${-135 + clamp(speed, 0, 80) / 80 * 270} 50 50)`);
-  el("lamp-stop").classList.toggle("on", stopping);
-  el("lamp-power").classList.toggle("on", power > 0);
-  el("lamp-brake").classList.toggle("on", brake > 0 && brake < 4);
-  el("lamp-eb").classList.toggle("on", brake >= 4);
+  setNeedle("g-speed", speed, 120);
+  setNeedle("g-main", mainRes, 1500);
+  setNeedle("g-bc", bcPress, 1000);
+  el("brake-lever").setAttribute("transform", `rotate(${-58 + brake / 4 * 116} 50 56)`);
+  el("power-knob-g").setAttribute("transform", `rotate(${-80 + power * 32} 50 50)`);
+  const lamps = document.querySelectorAll("#lamp-strip i");
+  const state = [[stopping, "g"], [power > 0, "g"], [brake > 0 && brake < 4, "a"], [speed > 0.5, "g"]];
+  lamps.forEach((l, i) => {
+    l.className = l.classList.contains("rd") ? "rd" : "";
+    let on = false, col = "g";
+    if (i < 4) { on = state[i][0]; col = state[i][1]; }
+    if (i === 10) { on = brake >= 4; col = "r"; }
+    if (i === 11) { on = speed > 75; col = "r"; }
+    if (on) l.classList.add("on", col);
+  });
   updateRoute();
   updateAudio();
 }
