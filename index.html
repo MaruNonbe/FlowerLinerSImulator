@@ -149,6 +149,7 @@ button, input { font: inherit; }
   line-height: 1.2;
 }
 .info-link.secondary { border-color: rgba(255,255,255,0.28); color: var(--text); background: rgba(255,255,255,0.06); }
+#plate-body:hover #plate-scroll { animation-play-state: paused !important; }
 @keyframes scrollInfo { from { top: 100%; } to { top: -145%; } }
 
 #controls {
@@ -225,7 +226,7 @@ button, input { font: inherit; }
 #start-panel h1 { margin: 0 0 6px; color: var(--amber); font-size: clamp(26px, 5vw, 42px); letter-spacing: .08em; }
 #start-panel p { color: var(--muted); margin: 8px 0 18px; line-height: 1.7; }
 #start-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-#start button, .file-label {
+#start button, #end button, .file-label {
   border: 1px solid var(--amber);
   background: rgba(247,189,56,0.09);
   color: var(--amber);
@@ -234,6 +235,8 @@ button, input { font: inherit; }
   cursor: pointer;
 }
 #video-file { display: none; }
+#end { display: none; }
+#end.show { display: grid; }
 #help { margin-top: 14px; text-align: left; color: var(--muted); font-size: 13px; }
 #help kbd { display: inline-block; min-width: 24px; padding: 2px 5px; border: 1px solid rgba(255,255,255,.24); border-radius: 4px; color: var(--text); text-align: center; background: rgba(255,255,255,.06); }
 
@@ -252,6 +255,56 @@ button, input { font: inherit; }
   transition: opacity .25s ease;
 }
 #toast.visible { opacity: 1; }
+
+
+/* ===== 運転台デザイン(気動車風) ===== */
+:root { --cab: #25282b; --accent: #c0345c; --panel-hi: #3a3f43; --panel-lo: #141618; }
+#roof { background: linear-gradient(#050606, #1d2023 70%, #2a2e32); border-bottom: 3px solid #0b0c0d; box-shadow: 0 6px 18px rgba(0,0,0,.6); }
+#roof::after { content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background: var(--accent); opacity:.8; }
+.post { background: linear-gradient(90deg, #0f1112, #2b2f33 60%, #1a1d1f); box-shadow: inset 0 0 40px rgba(0,0,0,.6); }
+#left-post { clip-path: polygon(0 0, 100% 0, 90% 100%, 0 100%); border-right: none; }
+#right-post { clip-path: polygon(0 0, 100% 0, 100% 100%, 10% 100%); border-left: none; background: linear-gradient(270deg, #0f1112, #2b2f33 60%, #1a1d1f); }
+#view::after { content:""; position:absolute; inset:0; border-radius:14px; pointer-events:none;
+  box-shadow: inset 0 0 0 5px #0b0c0d, inset 0 0 70px rgba(0,0,0,.55);
+  background: linear-gradient(115deg, rgba(255,255,255,.08) 0, rgba(255,255,255,0) 26%, rgba(255,255,255,0) 70%, rgba(255,255,255,.04) 100%); }
+#wiper { position:absolute; left:30%; width:34%; height:5px; bottom: calc(clamp(170px, 27vh, 256px) + 8px);
+  background: linear-gradient(#050505,#2a2d30); border-radius:3px; transform-origin: 0 50%; transform: rotate(-6deg); }
+#wiper::after { content:""; position:absolute; left:55%; bottom:0; width:42%; height:3px; background:#000; border-radius:2px; }
+#desk { background: linear-gradient(#41464a 0, #1f2225 8px, #15171a 100%); border-top: 3px solid #6b7276; }
+#desk::before { content:""; position:absolute; left:0; right:0; top:0; height:5px; background: var(--accent); opacity:.85; }
+#desk::after { content:""; position:absolute; inset:5px 0 0 0; opacity:.07;
+  background: repeating-linear-gradient(0deg, #fff 0 1px, transparent 1px 3px); }
+.console { background: linear-gradient(180deg, #2f3438, #181a1c); border: 1px solid #50565a;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 4px 10px rgba(0,0,0,.5); }
+.console-title { color: #c9c4b4; font-weight: 700; }
+.lever { background: linear-gradient(#41464a, #1d2022); border: 1px solid #62696d; font-family: Consolas, monospace;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 2px 3px rgba(0,0,0,.6); }
+.lever:active { transform: translateY(1px); }
+.track { position: relative; height: 10px; margin: 2px 9px 12px; border-radius: 6px; background: linear-gradient(#030303, #2a2d30); border: 1px solid #484e52; }
+.knob { position: absolute; top: -6px; left: 4%; width: 20px; height: 20px; border-radius: 50%; transform: translateX(-50%);
+  background: radial-gradient(circle at 35% 30%, #f2f2f2, #868b8f 58%, #2c2f31); box-shadow: 0 2px 4px rgba(0,0,0,.7); transition: left .2s ease; }
+#brake-knob { background: radial-gradient(circle at 35% 30%, #ffd0cb, #d0554a 58%, #4a1511); }
+#center-console { display: flex; gap: 12px; align-items: center; }
+#center-main { flex: 1 1 auto; min-width: 0; }
+#gauge { flex: 0 0 auto; width: clamp(72px, 9vw, 108px); height: auto; }
+#nameplate { position:absolute; left: 14%; bottom: 30%; padding: 5px 9px; border: 1px solid #aab0b3; border-radius: 3px;
+  color: #dfe3e4; background: linear-gradient(#5c6266, #34393c); font: 700 13px Consolas, monospace; letter-spacing: .12em; text-align:center; transform: skewY(0deg); }
+#nameplate small { display:block; font: 700 10px "Yu Gothic UI", "Meiryo", sans-serif; letter-spacing: .2em; color:#f1d98a; }
+#lamps { position:absolute; right: 18%; top: 30%; display:grid; gap:7px; }
+.lamp { display:flex; align-items:center; gap:6px; padding:3px 8px; border-radius:4px; background:#0a0b0c; border:1px solid #3b4044; color:#6d7378; font-size:11px; letter-spacing:.1em; }
+.lamp i { width:10px; height:10px; border-radius:50%; background:#2b2e30; }
+.lamp.on { color:#f3f1e8; }
+#lamp-stop.on i { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+#lamp-power.on i { background: var(--green); box-shadow: 0 0 8px var(--green); }
+#lamp-brake.on i { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+#lamp-eb.on i { background: var(--red); box-shadow: 0 0 10px var(--red); }
+.hud-card { background: rgba(6,8,9,.78); border-color: #50565a; }
+.lever-row { flex-wrap: nowrap; }
+.lever { flex: 1 1 0; width: auto; min-width: 0; height: clamp(32px, 5.6vh, 46px); padding: 0; }
+.lever.wide { flex: 1.5 1 0; }
+.switch { white-space: nowrap; font-size: 13px; padding: 6px 4px; }
+#meters { gap: 5px; }
+#gauge { width: clamp(64px, 7vw, 92px); }
 
 @media (max-width: 760px) {
   #hud { top: max(6px, env(safe-area-inset-top)); left: 10px; right: 10px; grid-template-columns: auto 1fr; gap: 7px; }
@@ -289,6 +342,17 @@ button, input { font: inherit; }
     bottom: calc(304px + env(safe-area-inset-bottom));
   }
 }
+@media (max-width: 760px) {
+  .post { clip-path: none !important; }
+  .lever-row { flex-wrap: wrap; }
+  .lever { flex: 0 0 auto; width: clamp(36px, 10vw, 42px); height: 37px; }
+  .lever.wide { flex: 0 0 auto; }
+  #lamps, #nameplate, #gauge { display: none; }
+  #wiper { bottom: calc(304px + env(safe-area-inset-bottom) + 8px); }
+  #center-console { display: block; }
+  .track { margin-bottom: 6px; height: 8px; }
+  .knob { width: 16px; height: 16px; top: -5px; }
+}
 </style>
 </head>
 <body>
@@ -299,9 +363,17 @@ button, input { font: inherit; }
 
   <div id="cab" aria-hidden="true">
     <div id="roof"></div>
-    <div class="post" id="left-post"></div>
-    <div class="post" id="right-post"></div>
+    <div class="post" id="left-post"><div id="nameplate">YR-880<small>山形鉄道</small></div></div>
+    <div class="post" id="right-post">
+      <div id="lamps">
+        <div class="lamp" id="lamp-stop"><i></i>停車</div>
+        <div class="lamp" id="lamp-power"><i></i>力行</div>
+        <div class="lamp" id="lamp-brake"><i></i>制動</div>
+        <div class="lamp" id="lamp-eb"><i></i>非常</div>
+      </div>
+    </div>
     <div id="desk"></div>
+    <div id="wiper"></div>
   </div>
 
   <div id="hud">
@@ -336,6 +408,7 @@ button, input { font: inherit; }
   <div id="controls">
     <div class="console">
       <div class="console-title">力行レバー</div>
+      <div class="track"><div class="knob" id="power-knob"></div></div>
       <div class="lever-row">
         <button class="lever wide" data-power="0">切</button>
         <button class="lever" data-power="1">1</button>
@@ -347,6 +420,7 @@ button, input { font: inherit; }
     </div>
 
     <div class="console" id="center-console">
+      <div id="center-main">
       <div id="meters">
         <div class="meter"><div class="meter-name">出力</div><div class="bar"><div class="fill" id="power-fill"></div></div><div class="meter-value" id="power-value">0%</div></div>
         <div class="meter"><div class="meter-name">制動</div><div class="bar"><div class="fill" id="brake-fill"></div></div><div class="meter-value" id="brake-value">0%</div></div>
@@ -354,13 +428,16 @@ button, input { font: inherit; }
         <div class="meter"><div class="meter-name">行程</div><div class="bar"><div class="fill" id="progress-fill"></div></div><div class="meter-value" id="time-value">0:00</div></div>
       </div>
       <div id="switches">
-        <button class="switch on" id="auto-stop">自動停車 ON</button>
-        <button class="switch on" id="info-switch">駅情報 ON</button>
+        <button class="switch on" id="auto-stop" aria-pressed="true">自動停車 ON</button>
+        <button class="switch on" id="info-switch" aria-pressed="true">駅情報 ON</button>
       </div>
+      </div>
+      <svg id="gauge" viewBox="0 0 100 100" aria-label="速度計"></svg>
     </div>
 
     <div class="console">
       <div class="console-title">ブレーキ</div>
+      <div class="track"><div class="knob" id="brake-knob"></div></div>
       <div class="lever-row">
         <button class="lever wide" data-brake="0">緩解</button>
         <button class="lever" data-brake="1">1</button>
@@ -374,6 +451,14 @@ button, input { font: inherit; }
   <div id="toast"></div>
 </div>
 
+<div id="end" class="overlay-end" style="position:fixed;inset:0;z-index:55;place-items:center;background:rgba(0,0,0,.82);">
+  <div id="start-panel">
+    <h1>終点 荒砥</h1>
+    <p>ご乗車ありがとうございました。運転お疲れさまでした。</p>
+    <div id="start-actions"><button id="restart-run">もう一度運転する</button></div>
+  </div>
+</div>
+
 <div id="start">
   <div id="start-panel">
     <h1>フラワー長井線</h1>
@@ -384,8 +469,8 @@ button, input { font: inherit; }
       <input id="video-file" type="file" accept="video/*">
     </div>
     <div id="help">
-      <div><kbd>↑</kbd> 力行を上げる　<kbd>↓</kbd> ブレーキを上げる　<kbd>Space</kbd> ノッチオフ/緩解</div>
-      <div>停車中はブレーキを緩解し、力行を入れると早めに発車できます。</div>
+      <div><kbd>↑</kbd> 力行を上げる(ブレーキ中はブレーキを緩める)　<kbd>↓</kbd> 力行を下げる(力行0でブレーキを上げる)　<kbd>Space</kbd> ノッチオフ/緩解</div>
+      <div>停車中はブレーキを緩解し、停車時間が過ぎてから力行を入れると発車します。</div>
       <div>スマホでは動画をミュート再生します。再生されない場合は、同じフォルダーに動画ファイルがあるか確認してください。</div>
     </div>
   </div>
@@ -466,6 +551,21 @@ let lastStallNudge = 0;
 let lastPlayAttempt = 0;
 
 const el = id => document.getElementById(id);
+document.querySelectorAll("[data-power]").forEach(b => b.classList.add("power"));
+document.querySelectorAll("[data-brake]").forEach(b => b.classList.add("brake"));
+(function buildGauge() {
+  const g = document.getElementById("gauge");
+  const pt = (a, r) => [50 + r * Math.sin(a * Math.PI / 180), 50 - r * Math.cos(a * Math.PI / 180)];
+  let h = '<circle cx="50" cy="50" r="48" fill="#0b0c0d" stroke="#6b7276" stroke-width="2"/><circle cx="50" cy="50" r="43" fill="none" stroke="#2a2d30"/>';
+  for (let v = 0; v <= 80; v += 5) {
+    const a = -135 + v / 80 * 270, big = v % 10 === 0;
+    const [x1, y1] = pt(a, big ? 34 : 38), [x2, y2] = pt(a, 42);
+    h += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${v >= 70 ? "#f05b4f" : "#e8e4d6"}" stroke-width="${big ? 1.6 : 0.8}"/>`;
+    if (big) { const [tx, ty] = pt(a, 27); h += `<text x="${tx}" y="${ty + 2.5}" fill="#e8e4d6" font-size="7" text-anchor="middle" font-family="Consolas,monospace">${v}</text>`; }
+  }
+  h += '<text x="50" y="74" fill="#a8a396" font-size="6" text-anchor="middle">km/h</text><g id="needle"><line x1="50" y1="56" x2="50" y2="12" stroke="#f7bd38" stroke-width="2" stroke-linecap="round"/></g><circle cx="50" cy="50" r="4" fill="#3a3f43" stroke="#9aa0a3"/>';
+  g.innerHTML = h;
+})();
 const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
 const fmt = sec => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
 
@@ -504,7 +604,11 @@ function setPower(n) {
   power = n;
   if (n > 0) brake = 0;
   updateButtons();
-  if (stopping && n > 0 && brake === 0) depart();
+  if (stopping && n > 0 && brake === 0) {
+    const remain = Math.ceil((stopUntil - performance.now()) / 1000);
+    if (remain <= 0) depart();
+    else toast(`停車時間があと${remain}秒あります`);
+  }
 }
 
 function setBrake(n) {
@@ -535,11 +639,13 @@ function showStation(station) {
   scrollEl.style.animation = "none";
   void scrollEl.offsetHeight;
   scrollEl.style.animation = "";
+  scrollEl.style.animationDuration = `${clamp(effectiveStopSeconds(station) * 1.2, 14, 40)}s`;
 
   // 自治体HPリンクはスクロールに依存しない固定表示エリアに常時表示
   const eventLink = el("plate-link-event");
   const officialLink = el("plate-link-official");
   eventLink.href = municipality.eventUrl;
+  eventLink.style.display = municipality.eventUrl === municipality.officialUrl ? "none" : "";
   officialLink.href = municipality.officialUrl;
   officialLink.textContent = `${municipality.name}公式サイト`;
 
@@ -590,7 +696,7 @@ function depart() {
   el("status-main").textContent = "走行中";
   lastVideoClock = video.currentTime;
   videoStallTime = 0;
-  safePlay("発車時");
+  if (power > 0 || speed > 0.5) safePlay("発車時");
   toast("発車");
 }
 
@@ -619,9 +725,9 @@ function updateMotion(dt) {
   const accel = power * 3.2 - brake * 6.5 - 0.35;
   speed = clamp(speed + accel * dt, 0, 80);
   if (brake >= 4) speed = clamp(speed - 18 * dt, 0, 80);
-  const rateFromSpeed = speed > 1 ? clamp(speed / 40, 0.45, 2.2) : 0.12;
+  const rateFromSpeed = speed > 1 ? clamp(speed / 40, 0.5, 2.2) : 0.5;
   const playbackRate = stableMobileVideo ? clamp(rateFromSpeed, 0.65, 1.0) : rateFromSpeed;
-  video.playbackRate = speed > 1 ? playbackRate : 0.12;
+  video.playbackRate = playbackRate;
   if (speed < 0.5 && power === 0 && brake === 0) video.pause();
   else if (video.paused) safePlay("走行時");
   driveVideoIfStalled(dt);
@@ -632,7 +738,10 @@ function updateMotion(dt) {
   if (autoStop) {
     for (let i = 0; i < stations.length; i++) {
       const s = stations[i];
-      if (!stoppedIndex.has(i) && video.currentTime >= stationArrival(s)) {
+      const arr = stationArrival(s);
+      if (!stoppedIndex.has(i) && video.currentTime >= arr) {
+        // 通過済み(自動停車OFF中に過ぎた駅など)は停車せず、巻き戻しも行わない
+        if (video.currentTime - arr > 2) { stoppedIndex.add(i); continue; }
         triggerStop(i);
         break;
       }
@@ -686,16 +795,26 @@ function updateMeters() {
   el("brake-value").textContent = `${Math.round(brake / 4 * 100)}%`;
   el("rpm-value").textContent = Math.round(rpm);
   el("time-value").textContent = fmt(video.currentTime);
+  el("power-knob").style.left = `${4 + power / 5 * 92}%`;
+  el("brake-knob").style.left = `${4 + brake / 4 * 92}%`;
+  el("needle").setAttribute("transform", `rotate(${-135 + clamp(speed, 0, 80) / 80 * 270} 50 50)`);
+  el("lamp-stop").classList.toggle("on", stopping);
+  el("lamp-power").classList.toggle("on", power > 0);
+  el("lamp-brake").classList.toggle("on", brake > 0 && brake < 4);
+  el("lamp-eb").classList.toggle("on", brake >= 4);
   updateRoute();
   updateAudio();
 }
 
 let last = performance.now();
+let meterAcc = 0;
+let customVideo = false;
 function loop(now) {
   const dt = Math.min(0.08, (now - last) / 1000);
   last = now;
   updateMotion(dt);
-  updateMeters();
+  meterAcc += dt;
+  if (meterAcc >= 0.066) { meterAcc = 0; updateMeters(); }
   requestAnimationFrame(loop);
 }
 
@@ -731,26 +850,68 @@ document.querySelectorAll("[data-brake]").forEach(btn => btn.addEventListener("c
 el("auto-stop").addEventListener("click", () => {
   autoStop = !autoStop;
   el("auto-stop").classList.toggle("on", autoStop);
+  el("auto-stop").setAttribute("aria-pressed", String(autoStop));
   el("auto-stop").textContent = `自動停車 ${autoStop ? "ON" : "OFF"}`;
 });
 el("info-switch").addEventListener("click", () => {
   infoOn = !infoOn;
   el("info-switch").classList.toggle("on", infoOn);
+  el("info-switch").setAttribute("aria-pressed", String(infoOn));
   el("info-switch").textContent = `駅情報 ${infoOn ? "ON" : "OFF"}`;
   el("station-plate").classList.toggle("visible", infoOn && stopping);
 });
 el("video-file").addEventListener("change", event => {
   const file = event.target.files[0];
   if (!file) return;
-  video.src = URL.createObjectURL(file);
+  if (video.dataset.blobUrl) URL.revokeObjectURL(video.dataset.blobUrl);
+  const url = URL.createObjectURL(file);
+  video.dataset.blobUrl = url;
+  video.src = url;
   video.load();
-  toast("選択した動画を読み込みました");
+  customVideo = true;
+  autoStop = false;
+  el("auto-stop").classList.remove("on");
+  el("auto-stop").setAttribute("aria-pressed", "false");
+  el("auto-stop").textContent = "自動停車 OFF";
+  toast("選択した動画を読み込みました(駅の停車位置は元動画用のため、自動停車をOFFにしました)");
 });
 video.addEventListener("loadedmetadata", () => {
-  if (Number.isFinite(video.duration) && video.duration > 30) {
+  if (!customVideo && Number.isFinite(video.duration) && video.duration > 30) {
     timingScale = 1;
     toast("実測した駅停車タイミングを読み込みました");
   }
+});
+video.addEventListener("error", () => {
+  toast("動画を読み込めません。同じフォルダーに動画ファイルがあるか確認してください");
+});
+video.addEventListener("ended", () => {
+  if (el("start").style.display !== "none") return;
+  speed = 0;
+  setPower(0);
+  setBrake(1);
+  hideStation();
+  el("status-main").textContent = "終点";
+  el("end").classList.add("show");
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    video.pause();
+    if (audioCtx && audioCtx.state === "running") audioCtx.suspend();
+  } else {
+    last = performance.now();
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+  }
+});
+el("restart-run").addEventListener("click", () => {
+  el("end").classList.remove("show");
+  stoppedIndex.clear();
+  speed = 0;
+  stopping = false;
+  video.currentTime = 0;
+  lastVideoClock = 0;
+  setPower(0);
+  setBrake(1);
+  triggerStop(0);
 });
 el("start-run").addEventListener("click", () => {
   el("start").style.display = "none";
@@ -764,8 +925,14 @@ el("start-run").addEventListener("click", () => {
   requestAnimationFrame(loop);
 });
 document.addEventListener("keydown", event => {
-  if (event.key === "ArrowUp") setPower(clamp(power + 1, 0, 5));
-  if (event.key === "ArrowDown") setBrake(clamp(brake + 1, 0, 4));
+  if (event.key === "ArrowUp") {
+    event.preventDefault();
+    if (brake > 0) setBrake(brake - 1); else setPower(clamp(power + 1, 0, 5));
+  }
+  if (event.key === "ArrowDown") {
+    event.preventDefault();
+    if (power > 0) setPower(power - 1); else setBrake(clamp(brake + 1, 0, 4));
+  }
   if (event.code === "Space") {
     event.preventDefault();
     setPower(0);
@@ -775,6 +942,6 @@ document.addEventListener("keydown", event => {
 
 updateButtons();
 updateMeters();
- l</script>
+</script>
 </body>
 </html>
