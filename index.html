@@ -597,7 +597,8 @@ function safePlay(reason) {
   video.muted = true;
   const playResult = video.play();
   if (playResult && typeof playResult.catch === "function") {
-    playResult.catch(() => {
+    playResult.catch(err => {
+      if (err && err.name === "AbortError") return; // pause()による中断は正常
       toast(`${reason}の動画再生が止められました。画面をタップして再開してください`);
     });
   }
@@ -936,13 +937,24 @@ el("start-run").addEventListener("click", () => {
   el("start").style.display = "none";
   video.muted = true;
   if (video.readyState === 0) video.load();
-  safePlay("起動時");
   startAudio();
   setBrake(1);
   showStation(stations[0]);
   triggerStop(0);
+  // iPhone対策: タップ操作の中でいったん再生してから停止し、最初の1コマを確実に描画させる
+  const unlock = video.play();
+  if (unlock && typeof unlock.then === "function") {
+    unlock.then(() => {
+      if (stopping) { video.pause(); try { video.currentTime = 0.05; } catch (_) {} }
+    }).catch(err => {
+      if (!err || err.name !== "AbortError") toast("動画を再生できません。画面をタップしてください");
+    });
+  }
   requestAnimationFrame(loop);
 });
+document.addEventListener("pointerdown", () => {
+  if (el("start").style.display === "none" && !stopping && video.paused && (power > 0 || speed > 0.5)) safePlay("再開時");
+}, { passive: true });
 document.addEventListener("keydown", event => {
   if (event.key === "ArrowUp") {
     event.preventDefault();
