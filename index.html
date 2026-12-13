@@ -37,7 +37,7 @@ button, input { font: inherit; }
   overflow: hidden;
 }
 #main-video {
-  width: auto;
+  width: 100%;
   height: 100%;
   max-width: 100%;
   max-height: 100%;
@@ -47,6 +47,7 @@ button, input { font: inherit; }
 }
 
 #video-status { position:absolute; z-index:6; left:50%; top:50%; transform:translate(-50%,-50%); width:min(86%,420px); text-align:center; padding:12px 14px; border-radius:8px; background:rgba(0,0,0,.78); border:1px solid rgba(255,255,255,.25); color:#f3f1e8; font-size:14px; line-height:1.6; display:none; pointer-events:none; }
+#video-debug { position:absolute; z-index:7; left:6px; top:60px; padding:2px 6px; border-radius:4px; background:rgba(0,0,0,.6); color:#9ff0c8; font:10px/1.4 Consolas,monospace; }
 #video-status.err { border-color:#f05b4f; color:#ffb3ab; }
 #cab {
   position: absolute;
@@ -361,6 +362,7 @@ button, input { font: inherit; }
 <div id="app">
   <div id="view">
     <div id="video-status"></div>
+    <div id="video-debug" title="タップで非表示"></div>
     <video id="main-video" src="akayu_arato_constant_speed_mobile.mp4?v=faststart-20260625" preload="auto" muted playsinline webkit-playsinline></video>
   </div>
 
@@ -813,11 +815,16 @@ function updateMeters() {
 let last = performance.now();
 let meterAcc = 0;
 const MEDIA_ERR = {1:"読み込みが中断されました", 2:"通信エラーで動画を取得できません", 3:"この端末では動画をデコードできません(コーデック/形式の問題)", 4:"動画ファイルが見つからないか、形式が未対応です(ファイル名の大文字小文字・保存場所を確認)"};
+el("video-debug").addEventListener("pointerdown", e => { e.stopPropagation(); e.currentTarget.style.display = "none"; });
 function updateVideoStatus() {
   const box = el("video-status");
+  el("video-debug").textContent = `映像 ${video.videoWidth}x${video.videoHeight} / rs${video.readyState} ns${video.networkState} / t=${video.currentTime.toFixed(1)} ${video.paused ? "停止" : "再生"} / rate ${video.playbackRate}${video.error ? " / E" + video.error.code : ""}`;
   if (el("start").style.display !== "none") { box.style.display = "none"; return; }
   let msg = "", err = false;
   if (video.error) { msg = `動画エラー: ${MEDIA_ERR[video.error.code] || video.error.code}`; err = true; }
+  else if (video.readyState >= 2 && video.videoWidth === 0) {
+    msg = "映像トラックをデコードできません(音声のみ)。H.264・yuv420p で再エンコードしてください"; err = true;
+  }
   else if (video.readyState < 2) {
     let pct = 0;
     try { if (video.duration && video.buffered.length) pct = Math.round(video.buffered.end(video.buffered.length - 1) / video.duration * 100); } catch (_) {}
